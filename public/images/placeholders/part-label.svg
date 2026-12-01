@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Part Label placeholder image">
+  <rect width="800" height="800" fill="#ffffff"/>
+  <g fill="none" stroke="#3a4250" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="170" y="200" width="460" height="300" rx="22" fill="#ffffff"/><rect x="210" y="240" width="200" height="34" rx="8" fill="#f5f6f8" stroke="none"/>
+    <path d="M210 315h380M210 355h300M210 395h340" opacity="0.6"/><path d="M450 425v50M470 425v50M500 425v50M515 425v50M540 425v50M560 425v50M585 425v50" stroke-width="8"/>
+  </g>
+  <rect x="250" y="618" width="300" height="56" rx="28" fill="#f5f6f8"/>
+  <text x="400" y="655" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#3a4250">Part Label</text>
+  <text x="400" y="720" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="#687385">Placeholder image — photo coming soon</text>
+</svg>

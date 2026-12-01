@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="TV Screen Panel placeholder image">
+  <rect width="800" height="800" fill="#ffffff"/>
+  <g fill="none" stroke="#3a4250" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="110" y="150" width="580" height="360" rx="22" fill="#ffffff"/><rect x="142" y="182" width="516" height="296" rx="8" fill="#f5f6f8" stroke="none"/>
+    <path d="M320 560h160M400 510v50"/><path d="m200 440 120-120 80 80 60-60 100 100" stroke="#3a4250"/><circle cx="560" cy="250" r="26" fill="#f5f6f8"/>
+  </g>
+  <rect x="250" y="618" width="300" height="56" rx="28" fill="#f5f6f8"/>
+  <text x="400" y="655" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#3a4250">TV Screen Panel</text>
+  <text x="400" y="720" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="#687385">Placeholder image — photo coming soon</text>
+</svg>

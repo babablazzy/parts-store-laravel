@@ -1,0 +1,191 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+|--------------------------------------------------------------------------
+| Design tokens
+|--------------------------------------------------------------------------
+| One brand blue (#1769AA) for links and every action, charcoal text, light
+| grey surfaces, and green only for stock and success. Two radii: 6px for
+| controls and 8px for containers. Hairline shadows; no decorative motion.
+|
+| "electric" and "accent" are kept as aliases of the brand blue so older
+| markup stays on-palette; new markup should use brand-* directly.
+*/
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --color-brand-50: #eef5fb;
+    --color-brand-100: #d8e8f5;
+    --color-brand-200: #b2d0ea;
+    --color-brand-300: #80b2db;
+    --color-brand-400: #4b90c9;
+    --color-brand-500: #2479bc;
+    --color-brand-600: #1769aa;
+    --color-brand-700: #13598f;
+    --color-brand-800: #104a76;
+    --color-brand-900: #0d3b5e;
+    --color-brand-950: #082740;
+
+    --color-electric-50: #eef5fb;
+    --color-electric-100: #d8e8f5;
+    --color-electric-200: #b2d0ea;
+    --color-electric-300: #80b2db;
+    --color-electric-400: #4b90c9;
+    --color-electric-500: #2479bc;
+    --color-electric-600: #1769aa;
+    --color-electric-700: #13598f;
+
+    --color-accent-50: #eef5fb;
+    --color-accent-100: #d8e8f5;
+    --color-accent-200: #b2d0ea;
+    --color-accent-300: #80b2db;
+    --color-accent-400: #2479bc;
+    --color-accent-500: #1769aa;
+    --color-accent-600: #13598f;
+    --color-accent-700: #104a76;
+    --color-accent-800: #0d3b5e;
+
+    --color-ink-700: #3a4250;
+    --color-ink-800: #2a3039;
+    --color-ink-900: #20252d;
+    --color-ink-950: #171b21;
+
+    --color-surface: #f5f6f8;
+    --color-line: #e3e6eb;
+    --color-muted: #687385;
+
+    --radius-md: 0.375rem;
+    --radius-lg: 0.375rem;
+    --radius-xl: 0.375rem;
+    --radius-2xl: 0.5rem;
+    --radius-3xl: 0.5rem;
+    --radius-card: 0.5rem;
+
+    --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04);
+    --shadow-lift: 0 4px 14px -2px rgb(16 24 40 / 0.1);
+    --shadow-glow: 0 1px 2px rgb(16 24 40 / 0.08);
+    --shadow-glow-accent: 0 1px 2px rgb(16 24 40 / 0.08);
+
+    --animate-float: none;
+    --animate-fade-up: none;
+}
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-white text-ink-800;
+        font-feature-settings: 'cv11', 'ss01';
+    }
+
+    h1, h2, h3, h4 {
+        @apply text-ink-900;
+    }
+
+    ::selection {
+        @apply bg-brand-100 text-ink-900;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-brand-600;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+/* Retired decorative utilities: kept as no-ops so any leftover markup renders plainly. */
+@utility bg-circuit {
+    background-image: none;
+}
+
+@utility bg-circuit-light {
+    background-image: none;
+}
+
+@utility text-gradient {
+    color: inherit;
+}
+
+@utility scrollbar-none {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@layer components {
+    /* Long-form content: policy pages, CMS pages and blog posts (Markdown rendered by App\Support\SafeMarkdown). */
+    .prose-store {
+        @apply max-w-3xl text-base leading-7 text-ink-800;
+
+        & h2 {
+            @apply mt-10 mb-3 text-xl font-semibold text-ink-900;
+        }
+
+        & h3 {
+            @apply mt-6 mb-2 text-lg font-semibold text-ink-900;
+        }
+
+        & p {
+            @apply mb-4;
+        }
+
+        & ul {
+            @apply mb-4 list-disc space-y-1.5 pl-6 marker:text-muted;
+        }
+
+        & ol {
+            @apply mb-4 list-decimal space-y-1.5 pl-6 marker:text-muted;
+        }
+
+        & a {
+            @apply font-medium text-brand-700 underline decoration-brand-600/40 underline-offset-2 hover:decoration-brand-700;
+        }
+
+        & strong {
+            @apply font-semibold text-ink-900;
+        }
+
+        & img {
+            @apply my-6 h-auto max-w-full rounded-md border border-line;
+        }
+
+        & blockquote {
+            @apply my-6 border-l-2 border-line pl-4 text-muted;
+        }
+
+        & table {
+            @apply my-6 block w-full overflow-x-auto text-left text-sm;
+        }
+
+        & th {
+            @apply bg-surface px-3 py-2 font-semibold text-ink-900;
+        }
+
+        & td {
+            @apply border-t border-line px-3 py-2;
+        }
+
+        & code {
+            @apply rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-ink-900;
+        }
+    }
+}
